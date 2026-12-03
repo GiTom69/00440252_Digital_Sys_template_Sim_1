@@ -8,7 +8,7 @@ module mux2 (
 
 // Put your code here
 // ------------------
-
+    assign z = sel ? d1 : d0;
 
 // End of your code
 
