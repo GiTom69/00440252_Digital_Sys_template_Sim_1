@@ -1,0 +1,9 @@
+{
+  "recommendations": [
+    "Hudson-River-Trading.vscode-slang",
+    "lramseyer.vaporview"
+  ],
+  "unwantedRecommendations": [
+    "mshr-h.veriloghdl"
+  ]
+}

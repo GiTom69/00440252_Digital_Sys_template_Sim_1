@@ -1,0 +1,83 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "SV: Compile (ModelSim vlog)",
+      "type": "shell",
+      "command": "$s = (cmd /c 'for %I in (.) do @echo %~sI').Trim(); cmd /c \"cd /d `\"$s`\" && (if not exist work vlib work) && vlog -sv -f filelist.f\"",
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "presentation": {
+        "reveal": "silent",
+        "panel": "shared",
+        "clear": true
+      },
+      "problemMatcher": {
+        "owner": "modelsim-vlog",
+        "fileLocation": [
+          "relative",
+          "${workspaceFolder}"
+        ],
+        "pattern": {
+          "regexp": "^\\*\\*\\s+(Error|Warning)(?:\\s+\\([^)]+\\))?:\\s+(?:\\(vlog-\\d+\\)\\s+)?(?:\\[\\d+\\]\\s+)?(.+?)\\((\\d+)\\):\\s+(.*)$",
+          "severity": 1,
+          "file": 2,
+          "line": 3,
+          "message": 4
+        }
+      }
+    },
+    {
+      "label": "SV: Simulate Batch + VCD (vsim -c)",
+      "type": "shell",
+      "dependsOn": "SV: Compile (ModelSim vlog)",
+      "command": "$s = (cmd /c 'for %I in (.) do @echo %~sI').Trim(); cmd /c \"cd /d `\"$s`\" && vsim -c work.${input:testbench} -do sim/run_batch.do\"",
+      "group": {
+        "kind": "test",
+        "isDefault": true
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared",
+        "clear": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "SV: Debug in ModelSim GUI (vsim)",
+      "type": "shell",
+      "dependsOn": "SV: Compile (ModelSim vlog)",
+      "command": "$s = (cmd /c 'for %I in (.) do @echo %~sI').Trim(); cmd /c \"cd /d `\"$s`\" && start `\"`\" vsim -voptargs=+acc work.${input:testbench} -do sim/run_gui.do\"",
+      "presentation": {
+        "reveal": "silent",
+        "panel": "shared"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "SV: Clean",
+      "type": "shell",
+      "command": "Remove-Item -Recurse -Force -ErrorAction SilentlyContinue work, transcript, vsim.wlf, modelsim.ini, sim/*.vcd",
+      "presentation": {
+        "reveal": "silent",
+        "panel": "shared"
+      },
+      "problemMatcher": []
+    }
+  ],
+  "inputs": [
+    {
+      "id": "testbench",
+      "type": "pickString",
+      "description": "Select testbench to simulate",
+      "options": [
+        "mux4_test",
+        "fas_test",
+        "alu64bit_test"
+      ],
+      "default": "mux4_test"
+    }
+  ]
+}

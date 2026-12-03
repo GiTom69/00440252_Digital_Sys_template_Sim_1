@@ -1,0 +1,10 @@
+{
+  "[systemverilog]": {
+    "editor.defaultFormatter": "Hudson-River-Trading.vscode-slang"
+  },
+  "[verilog]": {
+    "editor.defaultFormatter": "Hudson-River-Trading.vscode-slang"
+  },
+  "vaporview.defaultMultiBitColor": 2,
+  "vaporview.defaultStringColor": 4
+}
