@@ -10,11 +10,10 @@ module mux4 (
 
 // Put your code here
 // ------------------
-    logic mux0_out, mux1_out; 
-        mux2 m0(.d0(d0),        .d1(d1),        .sel(sel[1]),   .z(mux0_out));
-        mux2 m1(.d0(d0),        .d1(d1),        .sel(sel[1]),   .z(mux1_out));
-        mux2 m2(.d0(mux0_out),  .d1(mux1_out),  .sel(sel[0]),   .z(z)       );
-
+logic mux0_out, mux1_out; 
+mux2 m0(d0,         d1,        sel[1],mux0_out);
+mux2 m1(d0,         d1,        sel[1],mux1_out);
+mux2 m2(mux0_out,   mux1_out,  sel[0],z       );
 // End of your code
 
 endmodule
