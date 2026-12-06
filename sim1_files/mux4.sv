@@ -11,9 +11,9 @@ module mux4 (
 // Put your code here
 // ------------------
 logic mux0_out, mux1_out; 
-mux2 m0(d0,         d1,        sel[1],mux0_out);
-mux2 m1(d0,         d1,        sel[1],mux1_out);
-mux2 m2(mux0_out,   mux1_out,  sel[0],z       );
+mux2 m0(d0,         d1,        sel[0],mux0_out);
+mux2 m1(d2,         d3,        sel[0],mux1_out);
+mux2 m2(mux0_out,   mux1_out,  sel[1],z       );
 // End of your code
 
 endmodule
