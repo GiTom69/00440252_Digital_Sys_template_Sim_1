@@ -4,7 +4,10 @@
     {
       "label": "SV: Compile (ModelSim vlog)",
       "type": "shell",
-      "command": "$s = (cmd /c 'for %I in (.) do @echo %~sI').Trim(); cmd /c \"cd /d `\"$s`\" && (if not exist work vlib work) && vlog -sv -f filelist.f\"",
+      "command": "$d = 'X:'; if (-not (Test-Path \"$d/\")) { subst $d (Get-Location).Path }; Set-Location \"$d/\"; if (-not (Test-Path work)) { vlib work }; vlog -sv -f filelist.f",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
       "group": {
         "kind": "build",
         "isDefault": true
@@ -33,7 +36,10 @@
       "label": "SV: Simulate Batch + VCD (vsim -c)",
       "type": "shell",
       "dependsOn": "SV: Compile (ModelSim vlog)",
-      "command": "$s = (cmd /c 'for %I in (.) do @echo %~sI').Trim(); cmd /c \"cd /d `\"$s`\" && vsim -c work.${input:testbench} -do sim/run_batch.do\"",
+      "command": "$d = 'X:'; if (-not (Test-Path \"$d/\")) { subst $d (Get-Location).Path }; Set-Location \"$d/\"; vsim -c work.${input:testbench} -do sim/run_batch.do",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
       "group": {
         "kind": "test",
         "isDefault": true
@@ -49,7 +55,10 @@
       "label": "SV: Debug in ModelSim GUI (vsim)",
       "type": "shell",
       "dependsOn": "SV: Compile (ModelSim vlog)",
-      "command": "$s = (cmd /c 'for %I in (.) do @echo %~sI').Trim(); cmd /c \"cd /d `\"$s`\" && start `\"`\" vsim -voptargs=+acc work.${input:testbench} -do sim/run_gui.do\"",
+      "command": "$d = 'X:'; if (-not (Test-Path \"$d/\")) { subst $d (Get-Location).Path }; Set-Location \"$d/\"; Start-Process vsim -ArgumentList '-voptargs=+acc', 'work.${input:testbench}', '-do', 'sim/run_gui.do'",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
       "presentation": {
         "reveal": "silent",
         "panel": "shared"
@@ -73,6 +82,7 @@
       "type": "pickString",
       "description": "Select testbench to simulate",
       "options": [
+        "mux2_test",
         "mux4_test",
         "fas_test",
         "alu64bit_test"

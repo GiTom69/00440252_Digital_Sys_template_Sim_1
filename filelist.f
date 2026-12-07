@@ -6,6 +6,7 @@ rtl/mux4.sv
 rtl/fas.sv
 rtl/alu1bit.sv
 rtl/alu64bit.sv
+tb/mux2_test.sv
 tb/mux4_test.sv
 tb/fas_test.sv
 tb/alu64bit_test.sv
