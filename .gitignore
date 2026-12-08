@@ -33,3 +33,7 @@ sim/*.fst
 # ignore Word assignment documents & lock files
 *.docx
 ~$*.docx
+
+
+# ignore drawio backups
+*.bkp
