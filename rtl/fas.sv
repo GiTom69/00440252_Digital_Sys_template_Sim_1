@@ -9,9 +9,20 @@ module fas (
 );
 
 // Put your code here
-// ------------------
+logic g1_out, g2_out, g3_out, g4_out, g5_out, g6_out, g7_out;
 
+XNOR2 g1    (.B(b), .A(a), .Z(g1_out));
+OR2   g2    (.A(b), .B(cin), .Z(g2_out));
+NAND2 g3    (.A(b), .B(cin), .Z(g3_out));
+XNOR2 g4    (.A(a), .B(a_ns), .Z(g4_out));
+NAND2 g5    (.A(g1_out), .B(g1_out), .Z(g5_out));
 
-// End of your code
+//final road to s
+XNOR2 g7    (.A(g5_out), .B(cin), .Z(g7_out));
+NAND2 g9    (.A(g7_out), .B(g7_out), .Z(s));
+
+//final road to cout
+NAND2 g6    (.A(g2_out), .B(g4_out), .Z(g6_out));
+NAND2 g8    (.A(g3_out), .B(g6_out), .Z(cout));
 
 endmodule
