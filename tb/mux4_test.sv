@@ -24,18 +24,18 @@ initial begin
 
     #24;
     d0 = 1'b1;
+
+    #24
 end
 
 // End of your code
-mux4 dut (
-    .d0 (d0),
-    .d1 (d1),
-    .d2 (d2),
-    .d3 (d3),
-    .sel(sel),
-    .z  (z)
-);
-
-
+// mux4 dut (
+//     .d0 (d0),
+//     .d1 (d1),
+//     .d2 (d2),
+//     .d3 (d3),
+//     .sel(sel),
+//     .z  (z)
+// );
 
 endmodule
