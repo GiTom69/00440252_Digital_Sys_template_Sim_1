@@ -16,7 +16,7 @@ logic a_ns;
 initial begin
 //b-->s
 //evrything is 0 at first (addition), and then b changes to 1
-{a, b, cin, a_ns} = {4'b0000};
+{a, b, cin, a_ns} = {4'b0001};
 
 #30;
 b = 1'b1;

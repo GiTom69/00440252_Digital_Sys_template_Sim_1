@@ -23,7 +23,10 @@ NAND2 #(
         .Tpdhl(6),
         .Tpdlh(6)
     )g3    (.A(b), .B(cin), .Z(g3_out));
-XNOR2 g4    (.A(a), .B(a_ns), .Z(g4_out));
+XNOR2 #(
+        .Tpdhl(9),
+        .Tpdlh(9)
+    )g4    (.A(a), .B(a_ns), .Z(g4_out));
 NAND2 #(
         .Tpdhl(6),
         .Tpdlh(6)
