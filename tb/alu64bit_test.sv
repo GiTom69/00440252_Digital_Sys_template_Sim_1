@@ -10,7 +10,7 @@ logic [1:0]     op;     // operation
 logic [63:0]    s;      // result
 logic           cout;   // carry out
 
-alu1bit dut (
+alu64bit dut (
     .a   (a),
     .b   (b),
     .cin (cin),
@@ -20,9 +20,19 @@ alu1bit dut (
 );
 
 initial begin
-    {a,b} = {{64{1'b0}}, {64{1'b1}}};
-end
+    a       = {64{1'b0}};
+    b       = {{63{1'b0}},{1'b1}};
+    cin     = 1'b0;
+    op      = 2'b10;    // addition
 
+    //setttle time:
+    #1120; //ps
+
+    op = 2'b11;    // subtraction
+
+    #1120; //Tpdhl
+    #100; // show settled signals longer
+end
 
 // End of your code
 
