@@ -25,7 +25,7 @@ initial begin
     #24;
     d0 = 1'b1;
 
-    #24
+    #24;
 end
 
 // End of your code
