@@ -26,6 +26,7 @@ initial begin
     d0 = 1'b1;
 
     #24;
+    $stop;
 end
 
 // End of your code
