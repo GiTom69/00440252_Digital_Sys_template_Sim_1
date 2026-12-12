@@ -26,7 +26,7 @@ initial begin
     d0 = 1'b0;
 
     #24; // all signals finish propagating
-    #10; // show setteld signals longer
+    #10; // show settled signals longer
     $stop;
 end
 
