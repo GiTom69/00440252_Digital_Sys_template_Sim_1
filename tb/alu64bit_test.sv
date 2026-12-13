@@ -26,12 +26,13 @@ initial begin
     op      = 2'b10;    // addition
 
     //setttle time:
-    #1120; //ps
+    #1120;      //ps
 
-    op = 2'b11;    // subtraction
+    op = 2'b11; // subtraction
 
-    #1120; //Tpdhl
-    #100; // show settled signals longer
+    #1120;      // Tpdhl
+    #100;       // show settled signals longer
+    $stop;
 end
 
 // End of your code
